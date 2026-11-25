@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Przetargi Alert — nowe przetargi publiczne dla Twojej firmy, codziennie na e-mail</title>
+  <meta name="description" content="Codziennie około 600 nowych przetargów w Biuletynie Zamówień Publicznych. Wybierz branżę i region — dostaniesz na e-mail tylko te, które pasują do Twojej firmy. 14 dni za darmo.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Przetargi Alert — przetargi dla Twojej firmy na e-mail">
+  <meta property="og:description" content="Nowe przetargi publiczne z Twojej branży i regionu, codziennie rano. 14 dni za darmo.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> Przetargi Alert</a>
+      <nav aria-label="Główna">
+        <a href="#jak-to-dziala">Jak to działa</a>
+        <a href="#sprawdz">Sprawdź swoją branżę</a>
+        <a href="#cennik">Cennik</a>
+        <a href="#pytania">Pytania</a>
+        <a class="btn small" href="#zapis">Wypróbuj za darmo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Biuletyn Zamówień Publicznych · codziennie</span>
+          <h1>Przetargi dla Twojej firmy <mark>same przychodzą</mark> na e-mail.</h1>
+          <p class="lead">Instytucje publiczne ogłaszają kilkaset nowych zamówień dziennie: remonty, dostawy, usługi. Wybierz branżę i region, a my codziennie rano wyślemy Ci tylko te, na które możesz złożyć ofertę.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#zapis">Zacznij {{TRIAL_DAYS}} dni za darmo</a>
+            <a class="btn ghost" href="#sprawdz">Ile przetargów było w mojej branży?</a>
+          </div>
+          <p class="hero-note">Bez karty płatniczej. Bez instalowania czegokolwiek. Rezygnujesz jednym kliknięciem.</p>
+          <div class="live" aria-live="polite">
+            <div><b id="stat-day">—</b><span id="stat-day-label">nowych ogłoszeń ostatniego dnia</span></div>
+            <div><b id="stat-week">—</b><span>w ostatnich 7 dniach</span></div>
+            <div><b>16</b><span>województw, cała Polska</span></div>
+          </div>
+        </div>
+        <div class="mail" aria-label="Przykładowy alert">
+          <div class="mail-head">Przykład — prawdziwe ogłoszenia z ostatnich dni<b>📋 Nowe przetargi dla Twojej firmy</b></div>
+          <div id="hero-items">
+            <div class="mail-item"><small>Roboty budowlane · ładowanie…</small><strong>Pobieramy najnowsze ogłoszenia…</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="jak-to-dziala">
+      <div class="wrap">
+        <h2>Jak to działa</h2>
+        <p class="sub">Biuletyn Zamówień Publicznych jest publiczny, ale codzienne przeglądanie setek ogłoszeń zajmuje godzinę. My robimy to automatycznie, dwa razy dziennie.</p>
+        <div class="steps">
+          <div class="step"><h3>Wybierasz, co robisz</h3><p>Zaznaczasz branże (np. dachy, drogi, IT, catering), województwa i dopisujesz własne słowa kluczowe. Bez znajomości kodów CPV.</p></div>
+          <div class="step"><h3>My przeglądamy BZP</h3><p>W dni robocze o 6:30 i 13:30 pobieramy wszystkie nowe ogłoszenia o zamówieniach i wybieramy pasujące do Twoich ustawień.</p></div>
+          <div class="step"><h3>Dostajesz jeden mail</h3><p>Tytuł, zamawiający, miejsce, termin składania ofert, wartość (jeśli podana) i link do dokumentów. Najpilniejsze na górze.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sprawdz">
+      <div class="wrap">
+        <h2>Sprawdź, ile przetargów przegapiłeś w tym tygodniu</h2>
+        <p class="sub">Prawdziwe dane z ostatnich 7 dni. Wybierz branżę i województwo.</p>
+        <div class="tryit">
+          <form class="panel" id="try-form">
+            <label for="try-industry">Branża</label>
+            <select id="try-industry" name="industry"></select>
+            <label for="try-province">Województwo</label>
+            <select id="try-province" name="province"><option value="">Cała Polska</option></select>
+          </form>
+          <div class="panel" aria-live="polite">
+            <div class="result-count" id="try-count">—</div>
+            <div id="try-label" class="hint">przetargów w ostatnich 7 dniach</div>
+            <ul class="examples" id="try-examples"></ul>
+            <a class="btn mt" href="#zapis" id="try-cta">Chcę je dostawać na e-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="dla-kogo">
+      <div class="wrap">
+        <h2>Dla kogo</h2>
+        <p class="sub">Dla małych i średnich firm, które mogłyby wygrywać zamówienia publiczne, ale nie mają działu przetargów. Gotowe profile branżowe:</p>
+        <ul class="industries" id="industry-list"></ul>
+      </div>
+    </section>
+
+    <section id="cennik">
+      <div class="wrap">
+        <h2>Cennik</h2>
+        <p class="sub">Pierwsze {{TRIAL_DAYS}} dni za darmo w każdym planie. Po okresie próbnym wyślemy fakturę. Nic nie pobieramy automatycznie. Ceny netto, płatność miesięczna, bez umowy na czas określony.</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Start</h3>
+            <p class="price">49 zł <small>/ mies. netto</small></p>
+            <ul>
+              <li>1 profil: branża + regiony</li>
+              <li>alerty 2× dziennie w dni robocze</li>
+              <li>termin, wartość, link do dokumentów</li>
+            </ul>
+            <a class="btn ghost" href="#zapis" data-plan="start">Wybieram Start</a>
+          </div>
+          <div class="plan featured">
+            <h3>Firma</h3>
+            <p class="price">99 zł <small>/ mies. netto</small></p>
+            <ul>
+              <li>do 3 profili (np. osobno dachy i drogi)</li>
+              <li>alerty na kilka adresów e-mail</li>
+              <li>pomoc w ustawieniu filtrów przez telefon</li>
+            </ul>
+            <a class="btn" href="#zapis" data-plan="firma">Wybieram Firma</a>
+          </div>
+          <div class="plan">
+            <h3>Pro</h3>
+            <p class="price">199 zł <small>/ mies. netto</small></p>
+            <ul>
+              <li>do 10 profili i adresów e-mail</li>
+              <li>priorytetowe wsparcie</li>
+              <li>w przygotowaniu: eksport do Excela i wyniki przetargów (kto wygrał i za ile)</li>
+            </ul>
+            <a class="btn ghost" href="#zapis" data-plan="pro">Wybieram Pro</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="zapis">
+      <div class="wrap narrow">
+        <h2>Załóż konto: {{TRIAL_DAYS}} dni za darmo</h2>
+        <p class="sub">Ustawienia zmienisz w każdej chwili linkiem z maila. Po zapisie dostaniesz e-mail z prośbą o potwierdzenie.</p>
+        <form id="signup" class="form-card" novalidate>
+          <fieldset>
+            <legend>1. Czym zajmuje się firma?</legend>
+            <div class="field" data-field="industries">
+              <span class="label">Branże <span class="hint">(zaznacz jedną lub kilka)</span></span>
+              <div class="chips" id="f-industries"></div>
+              <div class="field-error" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="f-keywords">Własne słowa kluczowe <span class="hint">— opcjonalnie, oddziel przecinkami, np. „boisko, plac zabaw”</span></label>
+              <input type="text" id="f-keywords" name="keywords" autocomplete="off">
+            </div>
+            <details>
+              <summary>Ustawienia zaawansowane</summary>
+              <label for="f-exclude">Pomijaj ogłoszenia ze słowami <span class="hint">np. „projekt, nadzór”</span></label>
+              <input type="text" id="f-exclude" name="excludeKeywords" autocomplete="off">
+              <span class="label">Rodzaj zamówienia <span class="hint">(puste = wg branży)</span></span>
+              <div class="chips" id="f-ordertypes"></div>
+              <label for="f-mindays">Pomijaj przetargi, na które zostało mniej niż</label>
+              <select id="f-mindays" name="minDaysToDeadline">
+                <option value="0">— pokazuj wszystkie —</option>
+                <option value="3" selected>3 dni na złożenie oferty</option>
+                <option value="5">5 dni</option>
+                <option value="7">7 dni</option>
+                <option value="14">14 dni</option>
+              </select>
+            </details>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Gdzie działacie?</legend>
+            <div class="field">
+              <div class="chips"><label><input type="checkbox" id="f-all-pl" checked> Cała Polska</label></div>
+              <div class="chips" id="f-provinces" hidden></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Dane firmy</legend>
+            <div class="grid-2">
+              <div class="field" data-field="company">
+                <label for="f-company">Nazwa firmy</label>
+                <input type="text" id="f-company" name="company" autocomplete="organization" required>
+                <div class="field-error"></div>
+              </div>
+              <div class="field" data-field="email">
+                <label for="f-email">E-mail do alertów</label>
+                <input type="email" id="f-email" name="email" autocomplete="email" required>
+                <div class="field-error"></div>
+              </div>
+              <div class="field" data-field="nip">
+                <label for="f-nip">NIP <span class="hint">— opcjonalnie, do faktury</span></label>
+                <input type="text" id="f-nip" name="nip" inputmode="numeric" autocomplete="off">
+                <div class="field-error"></div>
+              </div>
+              <div class="field" data-field="phone">
+                <label for="f-phone">Telefon <span class="hint">— opcjonalnie, pomożemy ustawić filtry</span></label>
+                <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+                <div class="field-error"></div>
+              </div>
+            </div>
+            <div class="field" data-field="plan">
+              <span class="label">Plan po okresie próbnym</span>
+              <div class="plan-radio" id="f-plans"></div>
+              <div class="field-error"></div>
+            </div>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="field" data-field="terms">
+            <label class="check"><input type="checkbox" name="terms" id="f-terms">
+              <span>Akceptuję <a href="/regulamin" target="_blank">Regulamin</a> i zapoznałem/am się z <a href="/polityka-prywatnosci" target="_blank">Polityką prywatności</a>. Zgadzam się na otrzymywanie alertów o przetargach na podany adres e-mail.</span></label>
+            <div class="field-error"></div>
+          </div>
+
+          <button class="btn full mt" type="submit">Rozpocznij {{TRIAL_DAYS}} dni za darmo</button>
+          <div id="signup-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="pytania">
+      <div class="wrap narrow">
+        <h2>Najczęstsze pytania</h2>
+        <details><summary>Skąd bierzecie przetargi?</summary><p>Z oficjalnego Biuletynu Zamówień Publicznych prowadzonego na platformie e-Zamówienia (ezamowienia.gov.pl). Publikowane są tam ogłoszenia o zamówieniach krajowych, czyli poniżej progów unijnych. To większość przetargów dla małych i średnich firm.</p></details>
+        <details><summary>Czy to zastępuje czytanie ogłoszenia?</summary><p>Nie. Alert ma sprawić, że żaden pasujący przetarg Ci nie umknie. Przed złożeniem oferty zawsze przeczytaj pełne ogłoszenie i dokumenty zamówienia (link jest w mailu).</p></details>
+        <details><summary>Nie znam kodów CPV. Czy to problem?</summary><p>Nie. Wybierasz branżę z listy, a kody i słowa kluczowe dobieramy za Ciebie. Możesz dopisać własne słowa, np. „boisko” albo „monitoring”.</p></details>
+        <details><summary>Co jeśli dostaję za dużo albo za mało?</summary><p>W każdym mailu jest link „Zmień branże i regiony”. Możesz zawęzić województwa, dodać słowa wykluczające albo poprosić nas o pomoc. Odpowiedz po prostu na maila.</p></details>
+        <details><summary>Jak wygląda płatność?</summary><p>Okres próbny jest bezpłatny i nie wymaga karty. Przed jego końcem napiszemy z propozycją przedłużenia. Jeśli się zdecydujesz, wystawimy fakturę z przelewem. Jeśli nie, alerty po prostu przestaną przychodzić.</p></details>
+        <details><summary>Jak zrezygnować?</summary><p>Kliknij „Wypisz się” na dole dowolnego maila. Nie trzeba niczego wypowiadać ani do nikogo dzwonić.</p></details>
+        <details><summary>Co z moimi danymi?</summary><p>Przechowujemy tylko to, co jest potrzebne do wysyłki alertów i rozliczeń: e-mail, nazwę firmy, opcjonalnie NIP i telefon oraz Twoje ustawienia. Nie sprzedajemy ani nie udostępniamy danych. Szczegóły w <a href="/polityka-prywatnosci">Polityce prywatności</a>.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><b>Przetargi Alert</b><br>{{COMPANY_NAME}} · {{COMPANY_ADDRESS}} · NIP {{COMPANY_NIP}}<br>Kontakt: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></div>
+      <div><a href="/regulamin">Regulamin</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a><br>Dane: Biuletyn Zamówień Publicznych (ezamowienia.gov.pl).<br>Serwis nie jest powiązany z Urzędem Zamówień Publicznych.</div>
+    </div>
+  </footer>
+
+  <script src="/form.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ustawienia alertów — Przetargi Alert</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> Przetargi Alert</a>
+    <nav aria-label="Główna"><a href="/#cennik">Cennik</a><a href="/#pytania">Pytania</a><a class="btn small" href="/#zapis">Wypróbuj za darmo</a></nav></div></header>
+  <main>
+    <section><div class="wrap narrow">
+      <h1>Ustawienia alertów</h1>
+      <p class="sub" id="s-info">Wczytywanie…</p>
+      <form id="settings" class="form-card" novalidate hidden>
+        <div class="field" data-field="company"><label for="f-company">Nazwa firmy</label><input type="text" id="f-company" name="company"><div class="field-error"></div></div>
+        <fieldset>
+          <legend>Branże i słowa kluczowe</legend>
+          <div class="field" data-field="industries"><div class="chips" id="f-industries"></div><div class="field-error"></div></div>
+          <label for="f-keywords">Własne słowa kluczowe <span class="hint">oddziel przecinkami</span></label>
+          <input type="text" id="f-keywords" name="keywords" autocomplete="off">
+          <label for="f-exclude">Pomijaj ogłoszenia ze słowami</label>
+          <input type="text" id="f-exclude" name="excludeKeywords" autocomplete="off">
+          <span class="label">Rodzaj zamówienia <span class="hint">(puste = wg branży)</span></span>
+          <div class="chips" id="f-ordertypes"></div>
+          <label for="f-mindays">Pomijaj przetargi, na które zostało mniej niż</label>
+          <select id="f-mindays" name="minDaysToDeadline">
+            <option value="0">— pokazuj wszystkie —</option><option value="3">3 dni</option><option value="5">5 dni</option><option value="7">7 dni</option><option value="14">14 dni</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Regiony</legend>
+          <div class="chips"><label><input type="checkbox" id="f-all-pl"> Cała Polska</label></div>
+          <div class="chips" id="f-provinces"></div>
+        </fieldset>
+        <p class="hint" id="s-preview"></p>
+        <button class="btn full mt" type="submit">Zapisz ustawienia</button>
+        <div id="s-msg" role="status"></div>
+        <p class="mt"><a href="/wypisz" id="s-unsub">Wypisz się z alertów</a></p>
+      </form>
+    </div></section>
+  </main>
+  <footer><div class="wrap">
+    <div><b>Przetargi Alert</b><br>{{COMPANY_NAME}} · {{COMPANY_ADDRESS}} · NIP {{COMPANY_NIP}}<br>Kontakt: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></div>
+    <div><a href="/regulamin">Regulamin</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a><br>Serwis nie jest powiązany z Urzędem Zamówień Publicznych.</div>
+  </div></footer>
+  <script src="/form.js"></script>
+  <script src="/ustawienia.js"></script>
+</body>
+</html>

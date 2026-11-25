@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polityka prywatności — Przetargi Alert</title>
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> Przetargi Alert</a>
+    <nav aria-label="Główna"><a href="/#cennik">Cennik</a><a href="/#pytania">Pytania</a><a class="btn small" href="/#zapis">Wypróbuj za darmo</a></nav></div></header>
+  <main>
+    <!-- WZÓR: przed uruchomieniem zweryfikuj z prawnikiem i uzupełnij dane w .env (COMPANY_*). -->
+    <article class="wrap narrow doc">
+      <h1>Polityka prywatności</h1>
+      <p>Obowiązuje od: [uzupełnij datę]</p>
+
+      <h2>1. Administrator danych</h2>
+      <p>Administratorem danych osobowych jest {{COMPANY_NAME}}, {{COMPANY_ADDRESS}}, NIP {{COMPANY_NIP}}. Kontakt w sprawach danych osobowych: {{CONTACT_EMAIL}}.</p>
+
+      <h2>2. Jakie dane przetwarzamy</h2>
+      <ul>
+        <li>adres e-mail, nazwa firmy oraz opcjonalnie NIP i numer telefonu, czyli dane podane w formularzu,</li>
+        <li>ustawienia alertów (branże, regiony, słowa kluczowe),</li>
+        <li>data zapisu, potwierdzenia i akceptacji Regulaminu oraz adres IP, z którego dokonano zapisu (dowód zawarcia umowy i ochrona przed nadużyciami),</li>
+        <li>historia wysłanych alertów (aby nie wysyłać tych samych ogłoszeń ponownie).</li>
+      </ul>
+
+      <h2>3. Cele i podstawy prawne</h2>
+      <ul>
+        <li>świadczenie Usługi, czyli wysyłka alertów, obsługa konta i kontakt w sprawie Usługi: art. 6 ust. 1 lit. b RODO (wykonanie umowy),</li>
+        <li>wystawianie faktur i prowadzenie rozliczeń: art. 6 ust. 1 lit. c RODO (obowiązek prawny),</li>
+        <li>dochodzenie roszczeń, ochrona przed nadużyciami i spamem: art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes),</li>
+        <li>kontakt telefoniczny w celu pomocy w ustawieniu filtrów, jeśli podano numer: art. 6 ust. 1 lit. b RODO.</li>
+      </ul>
+
+      <h2>4. Odbiorcy danych</h2>
+      <p>Dane mogą być powierzane podmiotom, które świadczą dla nas usługi techniczne: hosting serwera, wysyłka poczty e-mail i obsługa księgowa. Robią to wyłącznie na podstawie umów powierzenia i tylko w zakresie niezbędnym do świadczenia Usługi. [uzupełnij: lista dostawców, np. hosting, dostawca SMTP]. Nie sprzedajemy danych i nie przekazujemy ich w celach marketingowych.</p>
+
+      <h2>5. Okres przechowywania</h2>
+      <ul>
+        <li>dane konta: przez czas korzystania z Usługi, a po rezygnacji do upływu okresu przedawnienia roszczeń,</li>
+        <li>niepotwierdzone zapisy: usuwane po 30 dniach,</li>
+        <li>dane z faktur: przez okres wymagany przepisami podatkowymi.</li>
+      </ul>
+
+      <h2>6. Twoje prawa</h2>
+      <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie. Wystarczy napisać na {{CONTACT_EMAIL}}. Przysługuje Ci też prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+
+      <h2>7. Dobrowolność</h2>
+      <p>Podanie adresu e-mail i nazwy firmy jest niezbędne do świadczenia Usługi. NIP i telefon są opcjonalne.</p>
+
+      <h2>8. Pliki cookies</h2>
+      <p>Serwis nie używa plików cookies do śledzenia ani reklam i nie korzysta z zewnętrznych narzędzi analitycznych.</p>
+
+      <h2>9. Zautomatyzowane decyzje</h2>
+      <p>Dobór ogłoszeń odbywa się automatycznie według Twoich ustawień, ale nie wywołuje wobec Ciebie skutków prawnych ani w podobny sposób istotnie na Ciebie nie wpływa w rozumieniu art. 22 RODO.</p>
+    </article>
+  </main>
+  <footer><div class="wrap">
+    <div><b>Przetargi Alert</b><br>{{COMPANY_NAME}} · {{COMPANY_ADDRESS}} · NIP {{COMPANY_NIP}}<br>Kontakt: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></div>
+    <div><a href="/regulamin">Regulamin</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a><br>Serwis nie jest powiązany z Urzędem Zamówień Publicznych.</div>
+  </div></footer>
+</body>
+</html>

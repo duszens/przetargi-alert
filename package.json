@@ -1,0 +1,29 @@
+{
+  "name": "przetargi-alert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codzienne alerty o nowych przetargach publicznych (BZP / e-Zamówienia) dopasowane do branży i regionu firmy",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "fetch": "node --disable-warning=ExperimentalWarning src/cli-fetch.ts",
+    "send": "node --disable-warning=ExperimentalWarning src/cli-send.ts",
+    "daily": "npm run fetch && npm run send",
+    "search": "node --disable-warning=ExperimentalWarning src/cli-search.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "serve": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "admin": "node --disable-warning=ExperimentalWarning src/cli-admin.ts",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.ts"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^6.4.17",
+    "typescript": "^5.9.0"
+  }
+}

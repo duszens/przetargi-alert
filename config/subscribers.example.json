@@ -1,0 +1,30 @@
+[
+  {
+    "id": "budowlanka-slask",
+    "email": "biuro@firma-budowlana.pl",
+    "name": "Firma Budowlana Kowalski",
+    "active": true,
+    "filters": {
+      "provinces": ["PL24", "PL12"],
+      "orderTypes": ["Works"],
+      "cpvPrefixes": ["4526", "4545"],
+      "keywords": ["dach", "termomoderniz", "elewac", "docieplen"],
+      "excludeKeywords": ["projekt", "nadzór"],
+      "minDaysToDeadline": 5
+    }
+  },
+  {
+    "id": "it-cala-polska",
+    "email": "oferty@software-house.pl",
+    "name": "Software House",
+    "active": true,
+    "filters": {
+      "provinces": [],
+      "orderTypes": ["Services", "Delivery"],
+      "cpvPrefixes": ["72", "48"],
+      "keywords": ["oprogramowani", "system informatyczn", "strona internetow", "aplikacj"],
+      "excludeKeywords": [],
+      "minDaysToDeadline": 3
+    }
+  }
+]

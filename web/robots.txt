@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /potwierdz
+Disallow: /wypisz
+Disallow: /ustawienia
