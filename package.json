@@ -16,7 +16,9 @@
     "typecheck": "tsc -p .",
     "serve": "node --disable-warning=ExperimentalWarning src/server.ts",
     "admin": "node --disable-warning=ExperimentalWarning src/cli-admin.ts",
-    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.ts"
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.ts",
+    "build:site": "node --disable-warning=ExperimentalWarning src/build-site.ts",
+    "remote": "node --disable-warning=ExperimentalWarning src/cli-remote.ts"
   },
   "dependencies": {
     "nodemailer": "^6.9.16"

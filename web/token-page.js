@@ -20,7 +20,7 @@
     if (isConfirm) {
       document.querySelector('h1').textContent = 'Alerty są aktywne 🎉';
       document.getElementById('t-text').textContent =
-        `Okres próbny trwa do ${fmtDate(data.trialUntil)}. Właśnie wysłaliśmy na ${data.email} pasujące przetargi z ostatnich 7 dni. Kolejne alerty przyjdą w dni robocze rano i po południu.`;
+        `Okres próbny trwa do ${fmtDate(data.trialUntil)}. Pasujące przetargi z ostatnich 7 dni wyślemy na ${data.email} w najbliższym alercie. Alerty przychodzą w dni robocze rano i po południu.`;
       const a = document.createElement('a');
       a.href = data.settings; a.className = 'btn ghost'; a.textContent = 'Dopasuj ustawienia';
       box.replaceChildren(a);

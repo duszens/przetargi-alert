@@ -11,7 +11,7 @@ function loadEnv(path = '.env') {
 }
 loadEnv();
 
-const env = (k: string, d = '') => process.env[k] ?? d;
+const env = (k: string, d = '') => process.env[k] || d; // puste = nieustawione (GitHub Actions podaje '' dla brakujących)
 
 export const config = {
   dbPath: env('DB_PATH', 'data/przetargi.db'),
@@ -25,6 +25,11 @@ export const config = {
   mailFrom: env('MAIL_FROM', 'Przetargi Alert <alerty@example.com>'),
   /** Publiczny adres strony — używany w linkach w mailach (potwierdź, ustawienia, wypisz). */
   siteUrl: env('SITE_URL', 'http://localhost:8790').replace(/\/$/, ''),
+  /** Backend PHP na hostingu (np. https://domena.pl/api) i wspólny sekret do jego API wewnętrznego. */
+  apiUrl: env('API_URL', `${env('SITE_URL', 'http://localhost:8790').replace(/\/$/, '')}/api`).replace(/\/$/, ''),
+  apiToken: env('API_TOKEN'),
+  /** Katalog bazy SQLite na hostingu (pusty = _app/data obok kodu PHP). */
+  remoteDataDir: env('REMOTE_DATA_DIR'),
   port: Number(env('PORT', '8790')),
   host: env('HOST', '127.0.0.1'),
   /** Automatyczne pobieranie + wysyłka w serwerze (godziny czasu PL, dni robocze). Puste = wyłączone. */

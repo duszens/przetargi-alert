@@ -1,0 +1,48 @@
+# Buduje stronę + backend PHP i wgrywa przez FTP na hosting (seohost).
+# Sekrety: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR (np. /domains/twojadomena.pl/public_html/ — z ukośnikiem na końcu),
+#          API_TOKEN, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM.
+# Zmienne (Settings → Variables): SITE_URL, COMPANY_NAME, COMPANY_ADDRESS, COMPANY_NIP, CONTACT_EMAIL, opcjonalnie REMOTE_DATA_DIR.
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'php/**', 'src/build-site.ts', 'src/industries.ts', 'src/provinces.ts', 'src/subscribers.ts', '.github/workflows/deploy.yml']
+  workflow_dispatch: {}
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build:site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          COMPANY_NAME: ${{ vars.COMPANY_NAME }}
+          COMPANY_ADDRESS: ${{ vars.COMPANY_ADDRESS }}
+          COMPANY_NIP: ${{ vars.COMPANY_NIP }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          REMOTE_DATA_DIR: ${{ vars.REMOTE_DATA_DIR }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ftps
+          local-dir: ./dist/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            _app/data/**
+      - name: Sprawdzenie backendu
+        if: vars.SITE_URL != ''
+        run: curl -fsS "${{ vars.SITE_URL }}/api/healthz"

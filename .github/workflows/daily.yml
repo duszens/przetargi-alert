@@ -1,12 +1,19 @@
-# Codziennie o 6:30 i 13:30 (czasu PL zimą): pobiera przetargi i wysyła alerty.
-# Sekrety repo: SUBSCRIBERS_JSON (zawartość config/subscribers.json), SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM.
-# Baza (kto co już dostał) jest trzymana w cache między uruchomieniami.
+# W dni robocze o 6:30 i 13:30 czasu PL (zimą; latem godzinę później): pobiera przetargi z BZP,
+# wysyła je do backendu PHP na hostingu i rozsyła alerty klientom zapisanym przez stronę.
+# Sekrety: API_TOKEN, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, opcjonalnie SUBSCRIBERS_JSON.
+# Zmienne: SITE_URL (np. https://twojadomena.pl).
 name: daily-alerts
 on:
   schedule:
     - cron: '30 5 * * 1-5'
     - cron: '30 12 * * 1-5'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Tylko pokaż, co by poszło (bez wysyłki)'
+        type: boolean
+        default: false
+concurrency: { group: daily, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -15,14 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - uses: actions/cache@v4
-        with:
-          path: data
-          key: przetargi-db-${{ github.run_id }}
-          restore-keys: przetargi-db-
-      - run: echo '${{ secrets.SUBSCRIBERS_JSON }}' > config/subscribers.json
-      - run: npm run daily
+      - name: Ręcznie dodani klienci (opcjonalnie)
+        run: printf '%s' "$SUBSCRIBERS_JSON" > config/subscribers.json
         env:
+          SUBSCRIBERS_JSON: ${{ secrets.SUBSCRIBERS_JSON }}
+      - run: npm run remote -- daily ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

@@ -40,7 +40,25 @@ Bez SMTP maile (potwierdzenie, powitanie, alerty) zapisują się jako pliki HTML
 
 **Bezpieczeństwo:** potwierdzenie i wypisanie działają dopiero po kliknięciu przycisku. Skanery linków w poczcie firmowej nie aktywują więc kont same. Do tego: losowe tokeny w linkach, limit prób na IP, ukryte pole na boty (honeypot), nagłówki CSP, odpowiedź niezdradzająca, czy e-mail już jest klientem, limit rozmiaru zapytań, automatyczne usuwanie niepotwierdzonych zapisów po 30 dniach.
 
-### Uruchomienie produkcyjne
+### Wdrożenie: hosting PHP (seohost) + GitHub Actions
+
+Na hostingu współdzielonym bez Node.js działa **backend PHP** (`php/`): strona, zapisy, potwierdzenia, ustawienia, wypisywanie, podgląd. Baza SQLite leży w `_app/data/` (zablokowana w `.htaccess`) albo w katalogu z `REMOTE_DATA_DIR`. **GitHub Actions** pobiera BZP, wysyła ogłoszenia do backendu przez API wewnętrzne (`X-Api-Token`) i rozsyła alerty przez SMTP.
+
+| Workflow | Kiedy | Co robi |
+|---|---|---|
+| `deploy` | push do `main` (web/, php/) lub ręcznie | `npm run build:site` → `dist/` → FTP na hosting |
+| `daily-alerts` | dni robocze 6:30 i 13:30 | `npm run remote -- daily`: BZP → backend → maile |
+| `test` | każdy push | typecheck + testy (także backendu PHP) |
+
+Ustawienia repo (Settings → Secrets and variables → Actions):
+- **Sekrety:** `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` (z `/` na końcu), `API_TOKEN` (losowy, min. 24 znaki), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, opcjonalnie `SUBSCRIBERS_JSON`.
+- **Zmienne:** `SITE_URL` (np. `https://twojadomena.pl`), `COMPANY_NAME`, `COMPANY_ADDRESS`, `COMPANY_NIP`, `CONTACT_EMAIL`, opcjonalnie `REMOTE_DATA_DIR`.
+
+Panel klientów z terminala (z `API_TOKEN` i `SITE_URL` w `.env`): `npm run remote -- list`, `npm run remote -- paid email 2027-01-31`, `npm run remote -- plan email firma`.
+
+Logika dopasowań istnieje w dwóch kopiach: `src/match.ts` i `php/_app/lib.php` (podgląd na stronie). Test `test/php-api.test.ts` pilnuje, żeby dawały te same wyniki.
+
+### Uruchomienie produkcyjne (serwer z Node.js)
 1. Serwer z Node 24 (VPS albo hosting Node z trwałym dyskiem na `data/`). Za reverse proxy (Caddy/nginx z HTTPS) ustaw `TRUST_PROXY=1`, `HOST=127.0.0.1`, `SITE_URL=https://twoja-domena.pl`.
 2. `SCHEDULE_TIMES=06:30,13:30`: serwer sam pobiera i wysyła w dni robocze (wtedy workflow GitHub Actions nie jest potrzebny).
 3. SMTP z własnej domeny (SPF, DKIM, DMARC), żeby maile nie trafiały do spamu.
